@@ -1,13 +1,5 @@
-DROP TABLE IF EXISTS check_history CASCADE;
-DROP TABLE IF EXISTS pending_checks CASCADE;
-DROP TABLE IF EXISTS repair_history CASCADE;
-DROP TABLE IF EXISTS pending_repairs CASCADE;
-DROP TABLE IF EXISTS notifications CASCADE;
-DROP TABLE IF EXISTS service_prices CASCADE;
-DROP TABLE IF EXISTS users CASCADE;
-DROP TABLE IF EXISTS assets CASCADE;
 
-CREATE TABLE assets (
+CREATE TABLE IF NOT EXISTS assets (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL DEFAULT '',
     location TEXT DEFAULT '',
@@ -20,7 +12,7 @@ CREATE TABLE assets (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE check_history (
+CREATE TABLE IF NOT EXISTS check_history (
     id SERIAL PRIMARY KEY,
     time TIMESTAMPTZ DEFAULT NOW(),
     asset_id TEXT,
@@ -29,7 +21,7 @@ CREATE TABLE check_history (
     note TEXT DEFAULT ''
 );
 
-CREATE TABLE pending_checks (
+CREATE TABLE IF NOT EXISTS pending_checks (
     id SERIAL PRIMARY KEY,
     time TIMESTAMPTZ DEFAULT NOW(),
     asset_id TEXT,
@@ -40,7 +32,7 @@ CREATE TABLE pending_checks (
     location TEXT DEFAULT ''
 );
 
-CREATE TABLE repair_history (
+CREATE TABLE IF NOT EXISTS repair_history (
     id SERIAL PRIMARY KEY,
     time TIMESTAMPTZ DEFAULT NOW(),
     asset_id TEXT,
@@ -55,7 +47,7 @@ CREATE TABLE repair_history (
     location TEXT DEFAULT ''
 );
 
-CREATE TABLE pending_repairs (
+CREATE TABLE IF NOT EXISTS pending_repairs (
     id SERIAL PRIMARY KEY,
     time TIMESTAMPTZ DEFAULT NOW(),
     asset_id TEXT,
@@ -70,7 +62,7 @@ CREATE TABLE pending_repairs (
     location TEXT DEFAULT ''
 );
 
-CREATE TABLE notifications (
+CREATE TABLE IF NOT EXISTS notifications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     content TEXT NOT NULL DEFAULT '',
     start_date TIMESTAMPTZ,
@@ -81,7 +73,7 @@ CREATE TABLE notifications (
     is_active BOOLEAN DEFAULT TRUE
 );
 
-CREATE TABLE service_prices (
+CREATE TABLE IF NOT EXISTS service_prices (
     id SERIAL PRIMARY KEY,
     stt TEXT DEFAULT '',
     loai TEXT NOT NULL DEFAULT '',
@@ -92,7 +84,7 @@ CREATE TABLE service_prices (
     ngay_cap_nhat TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     email TEXT UNIQUE NOT NULL,
     ten_google TEXT DEFAULT '',
@@ -105,10 +97,10 @@ CREATE TABLE users (
     last_active TIMESTAMPTZ
 );
 
-CREATE INDEX idx_assets_location ON assets(location);
-CREATE INDEX idx_assets_status ON assets(status);
-CREATE INDEX idx_check_history_asset ON check_history(asset_id);
-CREATE INDEX idx_repair_history_asset ON repair_history(asset_id);
-CREATE INDEX idx_pending_checks_asset ON pending_checks(asset_id);
-CREATE INDEX idx_pending_repairs_asset ON pending_repairs(asset_id);
-CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX IF NOT EXISTS idx_assets_location ON assets(location);
+CREATE INDEX IF NOT EXISTS idx_assets_status ON assets(status);
+CREATE INDEX IF NOT EXISTS idx_check_history_asset ON check_history(asset_id);
+CREATE INDEX IF NOT EXISTS idx_repair_history_asset ON repair_history(asset_id);
+CREATE INDEX IF NOT EXISTS idx_pending_checks_asset ON pending_checks(asset_id);
+CREATE INDEX IF NOT EXISTS idx_pending_repairs_asset ON pending_repairs(asset_id);
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);

@@ -2,9 +2,9 @@
 
 -- 1. Thêm một số Admin và User mẫu
 INSERT INTO users (email, ten_google, phong_ban, ten_chon, role, status) VALUES 
-('admin@example.com', 'Admin User', 'Ban Giám Đốc', 'Admin', 'admin', 'active'),
-('user1@example.com', 'Nhân viên 1', 'Phòng Khám 1', 'NV 1', 'user_basic', 'active'),
-('user2@example.com', 'Nhân viên 2', 'Phòng Siêu Âm', 'NV 2', 'user_basic', 'active');
+('admin@example.com', 'Admin User', 'Ban Giám Đốc', 'Admin', 'admin_full', 'approved'),
+('user1@example.com', 'Nhân viên 1', 'Phòng Khám 1', 'NV 1', 'user_basic', 'approved'),
+('user2@example.com', 'Nhân viên 2', 'Phòng Siêu Âm', 'NV 2', 'user_basic', 'approved');
 
 -- 2. Thêm một số tài sản mẫu
 INSERT INTO assets (id, name, location, year, quantity, status, person, specific_location, original_price) VALUES 
